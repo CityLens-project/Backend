@@ -1,6 +1,6 @@
 import express from "express";
 import mongoose from "mongoose";
-import { authRouter } from "./app/auth/auth.route.js";
+import { authRouter } from "./modules/auth/auth.route.js";
 import cors from "cors";
 import { env } from "./lib/config/env.js";
 import { globalErrorHandler } from "./lib/error/error.handler.js";

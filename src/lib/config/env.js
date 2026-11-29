@@ -27,6 +27,11 @@ const schema = z.object({
   JWT_SECRET: z.string(),
 
   GOOGLE_AUTH_CLIENT_ID: z.string(),
+
+  S3_REGION: z.string(),
+  S3_BUCKET_NAME: z.string(),
+  S3_ACCESS_KEY: z.string(),
+  S3_SECRET_KEY: z.string(),
 });
 
 const parsed = schema.parse(process.env);
@@ -73,5 +78,12 @@ export const env = {
 
   googleOAuth: {
     clientId: parsed.GOOGLE_AUTH_CLIENT_ID,
+  },
+
+  s3: {
+    region: parsed.S3_REGION,
+    bucketName: parsed.S3_BUCKET_NAME,
+    accessKey: parsed.S3_ACCESS_KEY,
+    secretKey: parsed.S3_SECRET_KEY,
   },
 };

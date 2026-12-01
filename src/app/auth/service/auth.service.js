@@ -1,5 +1,6 @@
 import * as authRepository from "../repository/auth.repository.js";
 import * as userRepository from "../../user/repository/user.repository.js";
+import * as refreshTokenRepository from "../repository/refreshToken.repository.js";
 import { cacheProvider } from "../../../lib/cache/init.js";
 import { sendMailProvider } from "../../../lib/email/init.js";
 import {
@@ -11,30 +12,23 @@ import {
 import { otpExpired, invalidCode, invalidEmailOrPassword } from "../errors.js";
 import { generateOtp } from "../utils/otp.js";
 import { hash, compareHash } from "../utils/hash.js";
-import { generateToken } from "../utils/token.js";
+import { generateAccessToken, generateRefreshToken } from "../utils/token.js";
 // import { verifyGoogleToken } from "../../../lib/utils/google-auth.js";
 
 // Create sign up service
 export async function signup(userData) {
-  console.log("check user exist");
   const userExist = await authRepository.checkUserExistByEmail(userData.email);
   if (userExist?.isVerified) throw userAlreadyExist;
 
   let user = userExist;
   if (!user) {
-    console.log("hash password");
     userData.password = await hash(userData.password);
-
-    console.log("create user");
     user = await authRepository.createUser(userData);
   }
 
-  console.log("generate otp");
   const otp = await generateOtp();
-  console.log("hash otp");
   const hashedOtp = await hash(otp);
 
-  console.log("caching hash otp");
   const key = `otp:${userData.email}`;
   await cacheProvider.set(key, hashedOtp, 900);
 
@@ -46,7 +40,6 @@ export async function signup(userData) {
     `<p>Your verification code is <b>${otp}</b></p>`,
   );
 
-  console.log("email was sent");
   return user;
 }
 
@@ -77,11 +70,18 @@ export async function login(email, password) {
   const match = await compareHash(password, userExist.password);
   if (!match) throw invalidEmailOrPassword;
 
-  const token = generateToken({
+  const accessToken = generateAccessToken({
     id: userExist._id,
     email: userExist.email,
     name: userExist.name,
     role: userExist.role,
+  });
+
+  const refreshToken = generateRefreshToken();
+  await refreshTokenRepository.createRefreshToken({
+    user: user._id,
+    tokenHash: hash(refreshToken),
+    expiresAt: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000), // 7 days
   });
 
   return {
@@ -91,7 +91,8 @@ export async function login(email, password) {
       name: userExist.name,
       role: userExist.role,
     },
-    token,
+    accessToken,
+    refreshToken,
   };
 }
 
@@ -140,12 +141,22 @@ export async function resetPassword(email, newPassword, code) {
   await userRepository.updateUserByEmail(email, { password: hashedPassword });
 }
 
+// refreshAccessToken Service
+export async function refreshAccessToken(token) {
+  if (!token) throw new Error("Refresh token is required");
+  const tokenHash = hash(token);
+
+  const tokenExists = refreshTokenRepository.findTokenByHash(tokenHash);
+  if (!tokenExists || !tokenExists.user)
+    throw new Error("Invalid or expired refresh token");
+}
+
 // export async function loginWithGoogle(idToken) {
 //   const payload = await verifyGoogleToken(idToken);
 
 //   const user = await authRepository.checkUserExistByEmail(payload.email);
 //   if (user) {
-//     return await generateToken({
+//     return await generateAccessToken({
 //       id: payload._id,
 //       email: payload.email,
 //       name: payload.name,
@@ -158,7 +169,7 @@ export async function resetPassword(email, newPassword, code) {
 //     isVerified: true,
 //   });
 
-//   return await generateToken({
+//   return await generateAccessToken({
 //     id: createdUser._id,
 //     email: createdUser.email,
 //     name: createdUser.name,

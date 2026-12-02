@@ -6,9 +6,10 @@ export class RedisCacheProvider {
   constructor(config) {
     this.client = new Redis({
       port: config.port,
-      // host: config.host,
-      url: config.host,
-      token: config.token,
+      host: config.host,
+      // url: config.host,
+      // token: config.token,
+      password: config.token,
       lazyConnect: true,
       maxLoadingRetryTime: 3,
     });

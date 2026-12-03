@@ -90,7 +90,7 @@ export async function login(email, password) {
 
   const refreshToken = generateRefreshToken();
   await refreshTokenRepository.createRefreshToken({
-    user: user._id,
+    user: userExist._id,
     tokenHash: hashRefreshToken(refreshToken),
     expiresAt: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000), // 7 days
   });

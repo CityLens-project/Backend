@@ -151,7 +151,7 @@ export async function logout(req, res, next) {
 
 export async function refreshToken(req, res, next) {
   try {
-    const currRefreshToken = res.cookie?.refresh_token;
+    const currRefreshToken = req.cookie?.refresh_token;
 
     const { accessToken, refreshToken } =
       await authService.refreshAccessToken(currRefreshToken);

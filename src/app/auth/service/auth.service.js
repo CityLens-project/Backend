@@ -84,7 +84,8 @@ export async function login(email, password) {
   const accessToken = generateAccessToken({
     id: userExist._id,
     email: userExist.email,
-    name: userExist.name,
+    lastName: userExist.lastName,
+    email: userExist.email,
     role: userExist.role,
   });
 

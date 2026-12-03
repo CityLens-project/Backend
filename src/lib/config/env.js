@@ -11,6 +11,7 @@ const schema = z.object({
   REDIS_PORT: z.string().default("6379"),
   REDIS_HOST: z.string(),
   REDIS_TOKEN: z.string().default(""),
+  REDIS_URL: z.string(),
 
   MAILJET_API_KEY: z.string(),
   MAILJET_SECRET_KEY: z.string(),
@@ -43,6 +44,7 @@ export const env = {
     port: parsed.REDIS_PORT,
     host: parsed.REDIS_HOST,
     token: parsed.REDIS_TOKEN,
+    url: parsed.REDIS_URL,
   },
 
   cors: {

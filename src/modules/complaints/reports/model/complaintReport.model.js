@@ -2,35 +2,35 @@ import { model, Schema } from "mongoose";
 
 const complaintReportSchema = new Schema(
   {
-    citizenId: {
+    user: {
       type: Schema.Types.ObjectId,
       ref: "User",
       required: true,
     },
+
+    locationId: {
+      type: Schema.Types.ObjectId,
+      ref: "Location",
+      required: true,
+    },
+
     description: {
       type: string,
       required: true,
-      minLength: 3,
+      minLength: 10,
       maxLength: 500,
       trim: true,
     },
-    location: {
-      type: {
-        type: String,
-        enum: ["Point"],
-        required: true,
-      },
-      coordinates: {
-        type: [Number],
-        required: true,
-      },
+
+    imagePath: {
+      type: String,
+      default: null,
     },
 
-    attachments: [
-      {
-        type: String,
-      },
-    ],
+    videoPath: {
+      type: String,
+      default: null,
+    },
 
     status: {
       type: String,
@@ -41,8 +41,4 @@ const complaintReportSchema = new Schema(
   { timestamps: true },
 );
 
-complaintReportSchema.index({
-  location: "2dsphere",
-});
-
-export const ComplaintReport = model("Complaint Report", complaintReportSchema);
+export const ComplaintReport = model("ComplaintReport", complaintReportSchema);

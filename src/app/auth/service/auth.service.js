@@ -81,7 +81,7 @@ export async function login(email, password) {
   const match = await compareHash(password, userExist.password);
   if (!match) throw invalidEmailOrPassword;
 
-  const accessToken = generateAccessToken({
+  const accessToken = await generateAccessToken({
     id: userExist._id,
     email: userExist.email,
     lastName: userExist.lastName,

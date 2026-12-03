@@ -1,6 +1,7 @@
 import express from "express";
 import mongoose from "mongoose";
 import { authRouter } from "./app/auth/auth.route.js";
+import { userRouter } from "./app/user/user.route.js";
 import cors from "cors";
 import { env } from "./lib/config/env.js";
 import { globalErrorHandler } from "./lib/error/error.handler.js";
@@ -39,6 +40,7 @@ export function createApp() {
   app.use(correlationId);
 
   app.use("/api/auth", authRouter);
+  app.use("/api/users", userRouter);
 
   // global error handler
   app.use(globalErrorHandler);

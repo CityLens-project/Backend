@@ -98,8 +98,9 @@ export async function login(email, password) {
   return {
     user: {
       id: userExist._id,
+      firstName: userExist.firstName,
+      lastName: userExist.lastName,
       email: userExist.email,
-      name: userExist.name,
       role: userExist.role,
     },
     accessToken,

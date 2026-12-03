@@ -76,6 +76,14 @@ Send no request body. Include browser credentials so the existing cookie is sent
 
 Returns: `{ "message": "Logged out successfully", "success": true }`. The response clears the `access_token` cookie.
 
+### Refresh tokens
+
+**POST** `/api/auth/refresh-token`
+
+Send no request body. Include browser credentials so the `refresh_token` cookie is sent.
+
+Returns: `{ "message": "Token refreshed successfully", "success": true }`. On success, the backend replaces the `access_token` and rotates the `refresh_token` cookies. If the refresh token is missing, expired, or already used, the request returns an error.
+
 ### Send password-reset code
 
 **POST** `/api/auth/send-otp`

@@ -4,20 +4,21 @@ export class RedisCacheProvider {
   client;
 
   constructor(config) {
-    this.client = new Redis({
-      port: config.port,
-      host: config.host,
-      password: config.password,
-      lazyConnect: true,
-      maxLoadingRetryTime: 3,
-    });
-
-    // this.client = new Redis(config.url, {
-    //   maxRetriesPerRequest: 3,
-    //   retryStrategy(times) {
-    //     return Math.min(times * 500, 3000);
-    //   },
+    // this.client = new Redis({
+    //   port: config.port,
+    //   // host: config.host,
+    //   url: config.host,
+    //   token: config.token,
+    //   lazyConnect: true,
+    //   maxLoadingRetryTime: 3,
     // });
+
+    this.client = new Redis(config.url, {
+      maxRetriesPerRequest: 3,
+      retryStrategy(times) {
+        return Math.min(times * 500, 3000);
+      },
+    });
 
     this.client
       .connect()

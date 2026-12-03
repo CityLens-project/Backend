@@ -16,3 +16,4 @@ authRouter.patch(
   idempotency(),
   authController.resetPassword,
 );
+authRouter.post("/refresh-token", authController.refreshToken);

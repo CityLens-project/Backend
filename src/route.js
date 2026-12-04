@@ -1,8 +1,10 @@
 import { Router } from "express";
 import { authRouter } from "./modules/auth/auth.route.js";
 import { complaintReportRouter } from "./modules/complaints/reports/complaintReport.route.js";
+import { locationRouter } from "./modules/Location/location.route.js";
 
 export const appRouter = Router();
 
 appRouter.use("/auth", authRouter);
 appRouter.use("/complaint-report", complaintReportRouter);
+appRouter.use("/locations", locationRouter);

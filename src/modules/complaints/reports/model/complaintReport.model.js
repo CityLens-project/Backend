@@ -15,7 +15,7 @@ const complaintReportSchema = new Schema(
     },
 
     description: {
-      type: string,
+      type: String,
       required: true,
       minLength: 10,
       maxLength: 500,

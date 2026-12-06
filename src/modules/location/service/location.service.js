@@ -1,6 +1,6 @@
 import * as locationRepository from "../repository/location.repository.js";
 import { invalidLocationId, locationNotFound } from "../errors.js";
-import { validateId } from "../../../lib/utils/validateId.js";
+import { validateId } from "../../../lib/validation/validateId.js";
 
 export async function getAllLocations() {
   return locationRepository.findAllLocations();

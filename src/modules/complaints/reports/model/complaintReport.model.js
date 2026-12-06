@@ -2,7 +2,7 @@ import { model, Schema } from "mongoose";
 
 const complaintReportSchema = new Schema(
   {
-    user: {
+    userId: {
       type: Schema.Types.ObjectId,
       ref: "User",
       required: true,
@@ -18,7 +18,7 @@ const complaintReportSchema = new Schema(
       type: String,
       required: true,
       minLength: 10,
-      maxLength: 500,
+      maxLength: 1000,
       trim: true,
     },
 
@@ -36,6 +36,11 @@ const complaintReportSchema = new Schema(
       type: String,
       enum: ["submitted", "under_review", "assigned", "resolved", "rejected"],
       default: "submitted",
+    },
+
+    isDeleted: {
+      type: Boolean,
+      default: false,
     },
   },
   { timestamps: true },

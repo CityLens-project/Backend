@@ -54,7 +54,11 @@ export async function login(req, res, next) {
       password,
     );
 
-    res.cookie("access_token", accessToken, { maxAge: 3600, httpOnly: true });
+    res.cookie("access_token", accessToken, {
+      maxAge: 3600,
+      sameSite: "strict",
+      httpOnly: true,
+    });
 
     res.cookie("refresh_token", refreshToken, {
       httpOnly: true,

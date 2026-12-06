@@ -6,5 +6,5 @@ import { locationRouter } from "./modules/Location/location.route.js";
 export const appRouter = Router();
 
 appRouter.use("/auth", authRouter);
-appRouter.use("/complaint-report", complaintReportRouter);
+appRouter.use("/complaint-reports", complaintReportRouter);
 appRouter.use("/locations", locationRouter);

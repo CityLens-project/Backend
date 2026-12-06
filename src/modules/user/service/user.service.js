@@ -1,13 +1,18 @@
 import * as userRepository from "../repository/user.repository.js";
 import { userAccessDenied, userNotExist } from "../errors.js";
-import { canManageUser, validateUserId } from "../utils/index.js";
+import { invalidUserId } from "../errors.js";
+import { validateId } from "../../../lib/validation/validateId.js";
+
+export function canManageUser(actor, targetId) {
+  return actor.role === "admin" || actor.id === targetId;
+}
 
 export async function getAllUsers() {
   return userRepository.findAllUsers();
 }
 
 export async function getUserById(id, actor) {
-  validateUserId(id);
+  validateId(id, invalidUserId);
   if (!canManageUser(actor, id)) throw userAccessDenied;
 
   const user = await userRepository.findUserById(id);
@@ -16,7 +21,7 @@ export async function getUserById(id, actor) {
 }
 
 export async function updateUserById(id, updatedData, actor) {
-  validateUserId(id);
+  validateId(id, invalidUserId);
   if (!canManageUser(actor, id)) throw userAccessDenied;
 
   const user = await userRepository.updateUserById(id, updatedData);
@@ -25,7 +30,7 @@ export async function updateUserById(id, updatedData, actor) {
 }
 
 export async function deleteUserById(id, actor) {
-  validateUserId(id);
+  validateId(id, invalidUserId);
   if (!canManageUser(actor, id)) throw userAccessDenied;
 
   const user = await userRepository.softDeleteUserById(id);

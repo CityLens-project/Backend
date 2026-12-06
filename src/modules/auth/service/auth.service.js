@@ -83,7 +83,7 @@ export async function login(email, password) {
 
   const accessToken = await generateAccessToken({
     id: userExist._id,
-    email: userExist.email,
+    firstName: userExist.firstName,
     lastName: userExist.lastName,
     email: userExist.email,
     role: userExist.role,

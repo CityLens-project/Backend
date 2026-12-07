@@ -1,6 +1,7 @@
-import * as complaintReportRepository from "../repository/complaintReport.repository.js";
+import * as complaintReportRepository from "../repository/complaint-report.repository.js";
 import { s3CloudProvider } from "../../../../lib/cloud/init.js";
-import { validateId } from "../../../../lib/validation/validateId.js";
+import { validateId } from "../../../../lib/utils/validateId.utils.js";
+import { uploadFiles } from "../../../../lib/utils/uploadFiles.utils.js";
 import { invalidLocationId } from "../../../location/errors.js";
 import {
   accessDenied,
@@ -27,21 +28,11 @@ export async function createComplaintReport(data, files, userId) {
   validateId(data.locationId, invalidLocationId);
 
   // console.log(files.image, files.video);
-  const [imageKey, videoKey] = await Promise.all([
-    files?.image
-      ? s3CloudProvider.uploadFile(
-          files.image[0],
-          `complaint-reports/${userId}`,
-        )
-      : null,
-
-    files?.video
-      ? s3CloudProvider.uploadFile(
-          files.video[0],
-          `complaint-reports/${userId}`,
-        )
-      : null,
-  ]);
+  const [imageKey, videoKey] = await uploadFiles(
+    files,
+    "complaint-reports",
+    userId,
+  );
 
   const complaintData = {
     userId,
@@ -76,21 +67,11 @@ export async function updateComplaint(id, data, files, user) {
   if (user.role !== "admin" && complaint.status !== "submitted")
     throw deleteSubmitNotAllowed;
 
-  const [imageKey, videoKey] = await Promise.all([
-    files?.image
-      ? s3CloudProvider.uploadFile(
-          files.image[0],
-          `complaint-reports/${user.id}`,
-        )
-      : null,
-
-    files?.video
-      ? s3CloudProvider.uploadFile(
-          files.video[0],
-          `complaint-reports/${user.id}`,
-        )
-      : null,
-  ]);
+  const [imageKey, videoKey] = await uploadFiles(
+    files,
+    "complaint-reports",
+    user.id,
+  );
 
   if (imageKey) data.imagePath = imageKey;
   if (videoKey) data.videoPath = videoKey;

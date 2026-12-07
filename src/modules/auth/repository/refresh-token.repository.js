@@ -1,4 +1,4 @@
-import RefreshToken from "../model/refreshToken.model.js";
+import RefreshToken from "../model/refresh-token.model.js";
 
 export async function createRefreshToken(data, session = null) {
   const options = session ? { session } : {};

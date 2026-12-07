@@ -3,8 +3,8 @@ import {
   createComplaintDTO,
   updateComplaintDTO,
   updateComplaintStatusDTO,
-} from "../dto/complaintReport.dto.js";
-import * as complaintReportService from "../service/complaintReport.service.js";
+} from "../dto/complaint-report.dto.js";
+import * as complaintReportService from "../service/complaint-report.service.js";
 
 export async function createComplaint(req, res, next) {
   try {

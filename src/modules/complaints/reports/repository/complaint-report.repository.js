@@ -1,4 +1,4 @@
-import { ComplaintReport } from "../model/complaintReport.model.js";
+import { ComplaintReport } from "../model/complaint-report.model.js";
 
 export async function createComplaint(complaintData) {
   return ComplaintReport.create(complaintData);

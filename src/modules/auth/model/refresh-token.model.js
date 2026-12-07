@@ -31,6 +31,6 @@ const refreshTokenSchema = new Schema(
 
 refreshTokenSchema.index({ expiresAt: 1 }, { expireAfterSeconds: 0 });
 
-const RefreshToken = model("RefreshToken", refreshTokenSchema);
+const RefreshToken = model("Refresh Token", refreshTokenSchema);
 
 export default RefreshToken;

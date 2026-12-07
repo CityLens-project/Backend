@@ -1,6 +1,6 @@
 import * as roadRepository from "../repository/road.repository.js";
 import { invalidRoadId, roadNotFound } from "../errors.js";
-import { validateId } from "../../../lib/validation/validateId.js";
+import { validateId } from "../../../lib/utils/validateId.utils.js";
 
 export async function getAllRoads() {
   return roadRepository.findAllRoads();

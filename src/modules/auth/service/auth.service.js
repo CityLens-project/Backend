@@ -1,6 +1,6 @@
 import * as authRepository from "../repository/auth.repository.js";
 import * as userRepository from "../../user/repository/user.repository.js";
-import * as refreshTokenRepository from "../repository/refreshToken.repository.js";
+import * as refreshTokenRepository from "../repository/refresh-token.repository.js";
 import { cacheProvider } from "../../../lib/cache/init.js";
 import { sendMailProvider } from "../../../lib/email/init.js";
 import {

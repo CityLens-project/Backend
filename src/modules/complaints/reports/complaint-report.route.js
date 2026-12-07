@@ -1,5 +1,5 @@
 import { Router } from "express";
-import * as complaintReportController from "./controller/complaintReport.controller.js";
+import * as complaintReportController from "./controller/complaint-report.controller.js";
 import { multerUploadFields } from "../../../lib/media/multer.js";
 import { authGuard } from "../../../lib/auth/guard.js";
 
